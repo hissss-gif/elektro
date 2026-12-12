@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> МАГАЗИН ЕЛЕКТРОТОВАРІВ</div>
+    <h1>Енергія для<br><em>ваших ідей.</em></h1>
+    <p>Надійні електротовари для дому, ремонту та професійного монтажу — в одному місці.</p>
+    <a class="primary-btn" href="#catalog">Перейти до каталогу <b>↘</b></a>
+    <div class="hero-points"><span>✓ Перевірені товари</span><span>✓ Зручний вибір</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    <div class="electric-card"><div class="electric-symbol">ϟ</div><div class="electric-caption">POWER YOUR SPACE</div><div class="electric-line"></div><div class="electric-small">SMART • SAFE • SIMPLE</div></div>
+    <div class="floating f1">⚡ 220V</div><div class="floating f2">ENERGY<br><b>24/7</b></div>
+  </div>
+</section>
+<section class="benefits">
+  <div><span>01</span><b>Для будь-яких задач</b><small>Від дрібного ремонту до монтажу</small></div>
+  <div><span>02</span><b>Зрозумілий каталог</b><small>Швидко знаходьте потрібне</small></div>
+  <div><span>03</span><b>Зручне замовлення</b><small>Додайте товари до кошика</small></div>
+</section>
+<section class="catalog-section" id="catalog">
+  <div class="section-heading"><div><div class="eyebrow">НАШ АСОРТИМЕНТ</div><h2>Каталог <em>товарів</em></h2></div><p>Оберіть потрібне для вашого проєкту</p></div>
+  <form class="search-form" method="get" action="{{ url_for('index') }}"><input name="q" value="{{ search }}" placeholder="Знайти товар..."><button>Пошук ↗</button></form>
+  <div class="filters">{% for cat in categories %}<a class="{% if cat == active_category %}active{% endif %}" href="{{ url_for('index', category=cat, q=search) }}">{{ cat }}</a>{% endfor %}</div>
+  <div class="product-grid">
+    {% for p in products %}
+    <article class="product-card">
+      <div class="product-visual"><span class="product-icon">{{ p.icon }}</span>{% if p.tag %}<span class="tag">{{ p.tag }}</span>{% endif %}<span class="visual-code">VM / 0{{ p.id }}</span></div>
+      <div class="product-info"><small>{{ p.category }}</small><h3>{{ p.name }}</h3><p>{{ p.desc }}</p><div class="product-bottom"><div class="price">{{ p.price }} ₴ <small>/ {{ p.unit }}</small></div><form method="post" action="{{ url_for('add_to_cart', product_id=p.id) }}"><button class="add-btn" aria-label="Додати до кошика">+</button></form></div></div>
+    </article>
+    {% else %}<p class="empty">За вашим запитом нічого не знайдено.</p>{% endfor %}
+  </div>
+</section>
+<section class="about" id="about"><div class="about-mark">ϟ</div><div><div class="eyebrow">VOLTMarket</div><h2>Все необхідне<br>для <em>електрики.</em></h2><p>Підбирайте електротовари для побутових і ремонтних задач. У каталозі представлені демонстраційні позиції — асортимент і ціни можна змінити під ваш магазин.</p></div><div class="about-stat"><b>100%</b><span>зручний вибір<br>в одному каталозі</span></div></section>
+{% endblock %}
