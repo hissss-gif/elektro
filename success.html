@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Замовлення прийнято — VoltMarket{% endblock %}
+{% block content %}
+<section class="success-page"><div class="success-check">✓</div><div class="eyebrow">ДЕМО-ПІДТВЕРДЖЕННЯ</div><h1>Дякуємо, {{ name }}!</h1><p>Заявку на суму <b>{{ total }} ₴</b> сформовано для демонстрації. Контактний номер: {{ phone }}.</p><p class="checkout-note">Це тестовий сайт: продавець не отримав повідомлення про замовлення.</p><a class="primary-btn" href="{{ url_for('index') }}">Повернутися до магазину ↗</a></section>
+{% endblock %}

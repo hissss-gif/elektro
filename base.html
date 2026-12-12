@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VoltMarket — магазин електрики{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">ϟ</span><span>VOLT<span class="brand-light">MARKET</span></span></a>
+  <nav><a href="{{ url_for('index') }}#catalog">Каталог</a><a href="{{ url_for('index') }}#about">Про нас</a><a href="{{ url_for('index') }}#contacts">Контакти</a></nav>
+  <a class="cart-link" href="{{ url_for('cart') }}">Кошик <span>{{ cart_count|default(0) }}</span></a>
+</header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash-wrap">{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer id="contacts">
+  <div class="footer-inner">
+    <div><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">ϟ</span><span>VOLT<span class="brand-light">MARKET</span></span></a><p>Електротовари для дому та ремонту.</p></div>
+    <div><b>Контакти</b><p>Телефон: <a href="tel:+380000000000">+38 (000) 000-00-00</a></p><p>Пн–Сб: 9:00–18:00</p><p>Адреса: вкажіть адресу магазину</p></div>
+    <div><b>Інформація</b><p>Доставка та оплата</p><p>Обмін і повернення</p><p>© 2026 VoltMarket</p></div>
+  </div>
+  <div class="demo-note">Демонстраційний шаблон: замініть контакти та умови перед публікацією.</div>
+</footer>
+</body>
+</html>

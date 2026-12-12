@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Кошик — VoltMarket{% endblock %}
+{% block content %}
+<section class="cart-page">
+  <div class="eyebrow">ВАШЕ ЗАМОВЛЕННЯ</div><h1>Кошик <em>товарів</em></h1>
+  {% if rows %}
+  <form method="post" action="{{ url_for('update_cart') }}">
+    <div class="cart-table">
+      {% for row in rows %}<div class="cart-row"><div class="cart-product-icon">{{ row.product.icon }}</div><div class="cart-product"><b>{{ row.product.name }}</b><small>{{ row.product.category }} · {{ row.product.price }} ₴ / {{ row.product.unit }}</small></div><input class="qty" type="number" min="0" max="99" name="{{ row.product.id }}" value="{{ row.qty }}"><b>{{ row.subtotal }} ₴</b></div>{% endfor %}
+    </div>
+    <div class="cart-total"><span>Разом</span><b>{{ total }} ₴</b></div><button class="secondary-btn">Оновити кошик</button>
+  </form>
+  <div class="checkout"><h2>Оформлення замовлення</h2><form method="post" action="{{ url_for('checkout') }}"><label>Ваше ім'я<input name="name" required placeholder="Як до вас звертатися?"></label><label>Номер телефону<input name="phone" required type="tel" placeholder="+380..."></label><button class="primary-btn">Підтвердити замовлення ↗</button></form><p class="checkout-note">Демо-режим: замовлення показується на екрані, але не надсилається продавцю.</p></div>
+  {% else %}<div class="empty-cart"><div>🛒</div><h2>Кошик поки порожній</h2><p>Додайте товари з каталогу, щоб оформити замовлення.</p><a class="primary-btn" href="{{ url_for('index') }}#catalog">До каталогу ↗</a></div>{% endif %}
+</section>
+{% endblock %}
